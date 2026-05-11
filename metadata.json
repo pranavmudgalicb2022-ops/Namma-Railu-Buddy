@@ -1,0 +1,6 @@
+{
+  "name": "Namma-Railu Buddy",
+  "description": "A passenger guide for local trains featuring coach positions, crowdsourced platform pings, and destination alarms.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["real-time crowdsourcing", "geofencing"]
+}

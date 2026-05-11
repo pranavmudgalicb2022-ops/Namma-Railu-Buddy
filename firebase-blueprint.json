@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "Station": {
+      "title": "Station",
+      "description": "A railway station in the network",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        }
+      },
+      "required": ["name", "code", "location"]
+    },
+    "Train": {
+      "title": "Train",
+      "description": "A local passenger train",
+      "type": "object",
+      "properties": {
+        "number": { "type": "string" },
+        "name": { "type": "string" },
+        "source": { "type": "string" },
+        "destination": { "type": "string" },
+        "coachLayout": {
+          "type": "object",
+          "properties": {
+            "coaches": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "List of coach types from engine to rear (e.g. ['Engine', 'General', 'General', 'Ladies', ...])"
+            }
+          }
+        }
+      },
+      "required": ["number", "name", "coachLayout"]
+    },
+    "PlatformPing": {
+      "title": "Platform Ping",
+      "description": "Crowdsourced platform information for a train at a station",
+      "type": "object",
+      "properties": {
+        "stationId": { "type": "string" },
+        "trainId": { "type": "string" },
+        "platform": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "reporterId": { "type": "string" },
+        "confirmedBy": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of user IDs who confirmed this ping"
+        }
+      },
+      "required": ["stationId", "trainId", "platform", "timestamp", "reporterId"]
+    }
+  },
+  "firestore": {
+    "/stations/{stationId}": {
+      "schema": "Station",
+      "description": "Stations directory"
+    },
+    "/trains/{trainId}": {
+      "schema": "Train",
+      "description": "Trains directory"
+    },
+    "/pings/{pingId}": {
+      "schema": "PlatformPing",
+      "description": "Active platform pings"
+    }
+  }
+}
